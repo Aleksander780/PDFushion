@@ -1,0 +1,63 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:PDF_reader.ViewModels"
+             x:Class="PDF_reader.Views.SettingsView"
+             x:DataType="vm:SettingsViewModel"
+             Background="#F4F6F9">
+
+    <Design.DataContext>
+        <vm:SettingsViewModel />
+    </Design.DataContext>
+
+    <Grid RowDefinitions="Auto, *" Margin="20">
+
+        <!-- ШАПКА -->
+        <StackPanel Orientation="Horizontal" Spacing="15" Margin="0,0,0,20">
+            <Button Command="{Binding CloseCommand}" Background="Transparent" BorderThickness="0">
+                <Path Data="M15,19L9,12L15,5" Stroke="#333" StrokeThickness="2" Width="24" Height="24" Stretch="Uniform"/>
+            </Button>
+            <TextBlock Text="Настройки" FontSize="24" FontWeight="Bold" Foreground="#333" VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <!-- КАРТОЧКА -->
+        <Border Grid.Row="1" Background="White" CornerRadius="8" Padding="30"
+                BoxShadow="0 2 10 0 #10000000" MaxWidth="640"
+                HorizontalAlignment="Center" VerticalAlignment="Top">
+            <StackPanel Spacing="20">
+
+                <TextBlock Text="Общие" FontSize="16" FontWeight="Bold" Foreground="#333"/>
+
+                <Border Background="#F8F9FA" BorderBrush="#E9ECEF" BorderThickness="1"
+                        CornerRadius="6" Padding="12">
+                    <StackPanel Spacing="10">
+
+                        <TextBlock Text="Открытие PDF по умолчанию"
+                                   FontWeight="SemiBold" Foreground="#333"/>
+
+                        <TextBlock Text="Windows не позволяет назначить программу автоматически. Нажмите кнопку — откроется системный диалог, где выберите PDFushion и нажмите «Всегда использовать это приложение»."
+                                   FontSize="12" Foreground="#888" TextWrapping="Wrap"/>
+
+                        <Button Content="Сделать PDFushion приложением по умолчанию"
+                                Command="{Binding SetAsDefaultCommand}"
+                                IsEnabled="{Binding !IsBusy}"
+                                Background="#D32F2F" Foreground="White"
+                                Padding="15,8" CornerRadius="4"
+                                FontWeight="SemiBold"
+                                HorizontalAlignment="Left"/>
+
+                        <TextBlock Text="PDFushion уже выбран приложением по умолчанию."
+                                   Foreground="#2E7D32" FontWeight="SemiBold"
+                                   IsVisible="{Binding IsDefaultSet}"/>
+
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="{Binding StatusMessage}"
+                           Foreground="#2E7D32" FontWeight="SemiBold"
+                           TextWrapping="Wrap"
+                           IsVisible="{Binding StatusMessage, Converter={x:Static ObjectConverters.IsNotNull}}"/>
+
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

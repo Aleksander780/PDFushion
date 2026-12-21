@@ -1,0 +1,143 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:PDF_reader.ViewModels"
+             xmlns:model="using:PDF_reader.Model"
+             x:Class="PDF_reader.Views.MergeView"
+             x:DataType="vm:MergeViewModel"
+             Background="#F4F6F9">
+
+    <Design.DataContext>
+        <vm:MergeViewModel />
+    </Design.DataContext>
+
+    <!-- СТИЛИ ДЛЯ КАРТОЧЕК СТРАНИЦ -->
+    <UserControl.Styles>
+        <Style Selector="Border.PageCard">
+            <Setter Property="Background" Value="#F8F9FA"/>
+            <Setter Property="BorderBrush" Value="#E9ECEF"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="6"/>
+        </Style>
+        
+        <!-- Подсветка при наведении -->
+        <Style Selector="Border.PageCard:pointerover">
+            <Setter Property="Background" Value="#F0F4F8"/>
+            <Setter Property="BorderBrush" Value="#90CAF9"/>
+        </Style>
+        
+        <!-- Подсветка при зажатии -->
+        <Style Selector="Border.PageCard:pressed">
+            <Setter Property="Background" Value="#E3F2FD"/>
+            <Setter Property="BorderBrush" Value="#2196F3"/>
+        </Style>
+    </UserControl.Styles>
+
+    <Grid RowDefinitions="Auto, *" Margin="20">
+
+        <!-- ШАПКА -->
+        <StackPanel Orientation="Horizontal" Spacing="15" Margin="0,0,0,20">
+            <Button Command="{Binding GoBackCommand}" Background="Transparent" BorderThickness="0">
+                <Path Data="M15,19L9,12L15,5" Stroke="#333" StrokeThickness="2" Width="24" Height="24" Stretch="Uniform"/>
+            </Button>
+            <TextBlock Text="Изменение структуры PDF" FontSize="24" FontWeight="Bold" Foreground="#333" VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <Border Grid.Row="1" Background="White" CornerRadius="8" Padding="30" BoxShadow="0 2 10 0 #10000000" 
+                HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+            <Grid>
+                <Grid RowDefinitions="Auto, *, Auto">
+
+                    <!-- Панель управления -->
+                    <StackPanel Orientation="Horizontal" Spacing="15" Margin="0,0,0,20" IsVisible="{Binding !IsPagesReady}">
+                        <Button Content="Добавить PDF" Command="{Binding AddFilesCommand}" Padding="15,10" Background="#F0F2F5"/>
+                        <TextBlock Text="Файлов выбрано:" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                        <TextBlock Text="{Binding SourceFiles.Count}" VerticalAlignment="Center" FontWeight="Bold" FontSize="16"/>
+                        <Button Content="Подготовиться к изменениям" Command="{Binding PrepareMergeCommand}" 
+                                IsEnabled="{Binding CanPrepare}" Background="#D32F2F" Foreground="White" Padding="15,10" FontWeight="Bold"/>
+                    </StackPanel>
+
+                    <!-- Список файлов -->
+                    <Border Grid.Row="1" IsVisible="{Binding !IsPagesReady}" 
+                            Background="#F8F9FA" BorderBrush="#E9ECEF" BorderThickness="1" CornerRadius="6" 
+                            Padding="15" Margin="0,10" MaxHeight="250">
+                        <ScrollViewer>
+                            <ItemsControl ItemsSource="{Binding SourceFiles}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="model:PdfDocumentModel">
+                                        <Grid ColumnDefinitions="*, Auto" Margin="0,4">
+                                            <TextBlock Text="{Binding DisplayName}" VerticalAlignment="Center" Foreground="#333"/>
+                                            
+                                            <Button Grid.Column="1" Content="✕" 
+                                                    Command="{Binding $parent[ItemsControl].((vm:MergeViewModel)DataContext).RemoveSourceFileCommand}"
+                                                    CommandParameter="{Binding}"
+                                                    IsVisible="{Binding IsDeletable}"
+                                                    Background="Transparent" Foreground="#D32F2F" Padding="5,0"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </Border>
+
+                    <!-- Галерея страниц -->
+                    <ScrollViewer Grid.Row="1" IsVisible="{Binding IsPagesReady}" 
+                                  HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                        <ItemsControl ItemsSource="{Binding Pages}" Margin="0,10">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel Orientation="Horizontal" ItemSpacing="12" LineSpacing="12"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:MergePageViewModel">
+                                    
+                                    <Border Classes="PageCard" Width="160" Height="220" 
+                                            PointerPressed="OnPagePointerPressed" Tag="{Binding}">
+                                        
+                                        <Grid RowDefinitions="*, Auto">
+                                            <Image Grid.Row="0" Source="{Binding Thumbnail}" Stretch="Uniform" Margin="8"/>
+                                            
+                                            <Border Grid.Row="1" Background="#E3F2FD" CornerRadius="0,0,6,6" Padding="6,4">
+                                                <Grid ColumnDefinitions="*, Auto">
+                                                    <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                                        <TextBlock Text="{Binding SourceFileName}" FontSize="10" Foreground="#666" TextTrimming="CharacterEllipsis"/>
+                                                        <TextBlock Text="{Binding PageIndexInSource, StringFormat='Стр. {0}'}" 
+                                                                   FontSize="12" FontWeight="Bold" Foreground="#1565C0"/>
+                                                    </StackPanel>
+                                                    
+                                                    <Button Grid.Column="1" Content="✕" 
+                                                            Command="{Binding $parent[ItemsControl].((vm:MergeViewModel)DataContext).RemovePageCommand}" 
+                                                            CommandParameter="{Binding}" 
+                                                            Background="Transparent" Foreground="#D32F2F" Padding="4" FontSize="12"
+                                                            VerticalAlignment="Center"/>
+                                                </Grid>
+                                            </Border>
+                                        </Grid>
+                                    </Border>
+                                    
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+
+                    <!-- Кнопка слияния -->
+                    <StackPanel Grid.Row="2" Margin="0,20,0,0" IsVisible="{Binding IsPagesReady}">
+                        <Button Content="Начать процесс..." Command="{Binding MergeCommand}" 
+                                Background="#D32F2F" Foreground="White" HorizontalAlignment="Stretch" 
+                                Padding="15" CornerRadius="4" FontWeight="Bold" FontSize="16"/>
+                        <TextBlock Text="{Binding ResultText}" Foreground="#2E7D32" FontWeight="SemiBold" Margin="0,10,0,0" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Оверлей прогресса (ZIndex гарантирует, что он будет поверх) -->
+                <Border IsVisible="{Binding IsBusy}" Background="#E6FFFFFF" CornerRadius="8" ZIndex="10">
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="20">
+                        <ProgressBar IsIndeterminate="False" Value="{Binding Progress}" Minimum="0" Maximum="100" Width="400" Height="12" Foreground="#D32F2F"/>
+                        <TextBlock Text="{Binding Progress, StringFormat='{}{0}%'}" Foreground="#333" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center"/>
+                        <TextBlock Text="{Binding StatusText}" Foreground="#666" FontSize="14" HorizontalAlignment="Center" TextWrapping="Wrap" MaxWidth="400"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

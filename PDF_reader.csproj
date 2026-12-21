@@ -1,0 +1,76 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net8.0-windows7.0</TargetFramework>
+		<EnableWindowsCompatibility>true</EnableWindowsCompatibility>
+		<UseWindowsForms>true</UseWindowsForms>
+		<Nullable>enable</Nullable>
+		<LangVersion>latest</LangVersion>
+		<AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+		<ApplicationIcon>Assets\logo.ico</ApplicationIcon>
+		<PackageIcon>logo.png</PackageIcon>
+		<Version>0.0.0.1</Version>
+		<AssemblyVersion>0.0.0.1</AssemblyVersion>
+		<FileVersion>0.0.0.1</FileVersion>
+
+		<!-- Папка, куда Tesseract будет складывать/искать модели -->
+		<TesseractOCRLanguageDataDirectory>models</TesseractOCRLanguageDataDirectory>
+		<Platforms>AnyCPU;x64</Platforms>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<AvaloniaResource Include="Assets\**" />
+	</ItemGroup>
+
+	<!-- Копируем иконки и шрифты -->
+	<ItemGroup>
+		<Content Include="Assets\logo.ico" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Update="Assets\arialmt.ttf">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
+
+	<!-- Резервная копия языковых моделей для восстановления -->
+	<ItemGroup>
+		<None Update="Assets\tessdata\**\*.*">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Avalonia" />
+		<PackageReference Include="Avalonia.Desktop" />
+		<PackageReference Include="Avalonia.Themes.Fluent" />
+		<PackageReference Include="Avalonia.Fonts.Inter" />
+		<PackageReference Include="Avalonia.Diagnostics">
+			<IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
+			<PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
+		</PackageReference>
+		<PackageReference Include="CommunityToolkit.Mvvm" />
+		<PackageReference Include="Docnet.Core" />
+		<PackageReference Include="itext7" />
+		<PackageReference Include="itext7.bouncy-castle-adapter" />
+		<PackageReference Include="MessageBox.Avalonia" />
+		<PackageReference Include="PdfiumViewer.Native.x86.v8-xfa" />
+		<PackageReference Include="PdfiumViewer.Native.x86_64.v8-xfa" />
+		<PackageReference Include="PdfiumViewer.Updated" />
+		<PackageReference Include="PDFtoImage" />
+		<PackageReference Include="System.Management" />
+	</ItemGroup>
+	
+	<ItemGroup>
+		<None Update="Assets\logo.ico">
+			<Pack>True</Pack>
+			<PackagePath>\</PackagePath>
+		</None>
+		<None Update="Assets\logo.png">
+			<Pack>True</Pack>
+			<PackagePath>\</PackagePath>
+		</None>
+	</ItemGroup>
+
+</Project>

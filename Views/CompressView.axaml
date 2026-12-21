@@ -1,0 +1,99 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:PDF_reader.ViewModels"
+             x:Class="PDF_reader.Views.CompressView"
+             x:DataType="vm:CompressViewModel"
+             Background="#F4F6F9">
+
+    <Design.DataContext>
+        <vm:CompressViewModel />
+    </Design.DataContext>
+
+    <UserControl.Styles>
+        <Style Selector="TextBlock.size-label">
+            <Setter Property="Foreground" Value="#333"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+        <Style Selector="TextBlock.size-label.bigger">
+            <Setter Property="Foreground" Value="#D32F2F"/>
+        </Style>
+    </UserControl.Styles>
+
+    <Grid RowDefinitions="Auto, *" Margin="20">
+        
+        <!-- ШАПКА -->
+        <StackPanel Orientation="Horizontal" Spacing="15" Margin="0,0,0,20">
+            <Button Command="{Binding GoBackCommand}" 
+                    IsEnabled="{Binding CanGoBack}"
+                    Background="Transparent" BorderThickness="0">
+                <Path Data="M15,19L9,12L15,5" Stroke="#333" StrokeThickness="2" Width="24" Height="24" Stretch="Uniform"/>
+            </Button>
+            <TextBlock Text="Сжатие PDF" FontSize="24" FontWeight="Bold" Foreground="#333" VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <!-- ОСНОВНОЙ КОНТЕНТ -->
+        <Border Grid.Row="1" Background="White" CornerRadius="8" Padding="30" BoxShadow="0 2 10 0 #10000000" MaxWidth="600" HorizontalAlignment="Center">
+            <Grid>
+                <StackPanel Spacing="20">
+                    
+                    <!-- Текущий файл -->
+                    <StackPanel Spacing="5">
+                        <TextBlock Text="Текущий файл" FontWeight="SemiBold" Foreground="#666"/>
+                        <TextBlock Text="{Binding SourceFileName}" FontSize="16" FontWeight="Bold" Foreground="#333" TextWrapping="Wrap"/>
+                        <TextBlock Text="{Binding SourceSizeText}" FontSize="12" Foreground="#D32F2F" FontWeight="Bold"/>
+                    </StackPanel>
+
+                    <!-- Качество -->
+                    <StackPanel Spacing="5" IsEnabled="{Binding HasSourceFile}">
+                        <TextBlock Text="Степень сжатия (меньше = сильнее)" FontWeight="SemiBold" Foreground="#666"/>
+                        <Slider Minimum="10" Maximum="100" TickFrequency="10" Value="{Binding Quality}" />
+                        <TextBlock Text="{Binding Quality, StringFormat='Качество: {0}%'}" HorizontalAlignment="Center" FontWeight="Bold"/>
+                    </StackPanel>
+
+                    <!-- Grayscale -->
+                    <CheckBox Content="Оттенки серого (меньше размер)" 
+                              IsChecked="{Binding UseGrayscale}" 
+                              IsEnabled="{Binding HasSourceFile}"
+                              FontWeight="SemiBold" Foreground="#666"/>
+
+                    <!-- Примерный размер -->
+                    <Border Background="#E8EAED" CornerRadius="4" Padding="10" IsVisible="{Binding HasSourceFile}">
+                        <StackPanel>
+                            <TextBlock Text="Примерный новый размер:" Foreground="#666" FontSize="12"/>
+                            <TextBlock Text="{Binding EstimatedSizeText}" Classes="size-label"
+                                       Classes.bigger="{Binding IsEstimatedSizeBigger}"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Путь сохранения -->
+                    <StackPanel Spacing="5" IsEnabled="{Binding HasSourceFile}">
+                        <TextBlock Text="Куда сохранить" FontWeight="SemiBold" Foreground="#666"/>
+                        <Grid ColumnDefinitions="*, Auto">
+                            <TextBox Grid.Column="0" Text="{Binding TargetFilePath}" IsReadOnly="True" Watermark="Путь не выбран" VerticalAlignment="Center"/>
+                            <Button Grid.Column="1" Content="..." Command="{Binding PickTargetFileCommand}" Margin="5,0,0,0" Padding="10,5" FontWeight="Bold"/>
+                        </Grid>
+                    </StackPanel>
+
+                    <Button Content="Начать сжатие" 
+                            Command="{Binding StartCompressionCommand}"
+                            IsEnabled="{Binding CanStart}"
+                            Background="#D32F2F" Foreground="White" 
+                            HorizontalAlignment="Stretch" Padding="15" CornerRadius="4" FontWeight="Bold"/>
+                    
+                    <TextBlock Text="{Binding ResultText}" Foreground="#2E7D32" TextWrapping="Wrap" FontWeight="SemiBold"/>
+                </StackPanel>
+
+                <!-- Оверлей прогресса -->
+                <Border IsVisible="{Binding IsCompressing}" Background="#E6FFFFFF" CornerRadius="8">
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="20">
+                        <ProgressBar IsIndeterminate="False" Value="{Binding Progress}" Minimum="0" Maximum="100" Width="400" Height="12" Foreground="#D32F2F"/>
+                        <TextBlock Text="{Binding Progress, StringFormat='{}{0}%'}" Foreground="#333" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center"/>
+                        <TextBlock Text="{Binding StageText}" Foreground="#666" FontSize="14" HorizontalAlignment="Center" TextWrapping="Wrap" MaxWidth="400"/>
+                        <TextBlock Text="Сжимаем PDF..." Foreground="#666" FontSize="14" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

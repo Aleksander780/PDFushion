@@ -1,0 +1,164 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:PDF_reader.ViewModels"
+             x:Class="PDF_reader.Views.PrintView"
+             x:DataType="vm:PrintViewModel"
+             Background="#F4F6F9">
+
+    <Design.DataContext>
+        <vm:PrintViewModel />
+    </Design.DataContext>
+
+    <UserControl.Styles>
+        <Style Selector="TextBlock.section-label">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#666"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
+        </Style>
+
+        <Style Selector="Border.section">
+            <Setter Property="Background" Value="#F8F9FA"/>
+            <Setter Property="BorderBrush" Value="#E9ECEF"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Padding" Value="12"/>
+        </Style>
+
+        <Style Selector="RadioButton">
+            <Setter Property="Foreground" Value="#333"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+    </UserControl.Styles>
+
+    <Grid RowDefinitions="Auto, *" Margin="20">
+
+        <!-- ШАПКА -->
+        <StackPanel Orientation="Horizontal" Spacing="15" Margin="0,0,0,16">
+            <Button Command="{Binding CloseCommand}" Background="Transparent" BorderThickness="0">
+                <Path Data="M15,19L9,12L15,5" Stroke="#333" StrokeThickness="2" Width="24" Height="24" Stretch="Uniform"/>
+            </Button>
+            <TextBlock Text="Печать PDF" FontSize="24" FontWeight="Bold" Foreground="#333" VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <!-- КАРТОЧКА -->
+        <Border Grid.Row="1" Background="White" CornerRadius="8" Padding="30"
+                BoxShadow="0 2 10 0 #10000000"
+                MaxWidth="960" Width="720"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Stretch">
+            <ScrollViewer VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled">
+                <Grid>
+                    <StackPanel Spacing="18">
+
+                        <!-- Имя документа -->
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Документ" FontWeight="SemiBold" Foreground="#666"/>
+                            <TextBlock Text="{Binding DocumentName}" FontSize="16" FontWeight="Bold"
+                                       Foreground="#333" TextWrapping="Wrap"/>
+                            <TextBlock Text="{Binding PageCount, StringFormat='Страниц: {0}'}"
+                                       FontSize="12" Foreground="#D32F2F" FontWeight="Bold"/>
+                        </StackPanel>
+
+                        <!-- Принтер -->
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Принтер" Classes="section-label"/>
+                            <ComboBox ItemsSource="{Binding Printers}"
+                                      SelectedItem="{Binding SelectedPrinter}"
+                                      HorizontalAlignment="Stretch" Height="38"/>
+                        </StackPanel>
+
+                        <!-- Две колонки: диапазон + двусторонняя -->
+                        <Grid ColumnDefinitions="*, *" ColumnSpacing="16">
+
+                            <!-- Диапазон -->
+                            <StackPanel Grid.Column="0" Spacing="4">
+                                <TextBlock Text="Что печатать" Classes="section-label"/>
+                                <Border Classes="section">
+                                    <StackPanel Spacing="6">
+                                        <RadioButton GroupName="Range"
+                                                     Content="Весь документ"
+                                                     IsChecked="{Binding PrintAllPages, Mode=TwoWay}"/>
+                                        <RadioButton GroupName="Range"
+                                                     Content="Одну страницу"
+                                                     IsChecked="{Binding PrintSinglePage, Mode=TwoWay}"/>
+
+                                        <StackPanel Orientation="Horizontal" Spacing="8" Margin="24,0,0,0"
+                                                    IsEnabled="{Binding PrintSinglePage}">
+                                            <TextBlock Text="Номер страницы:" VerticalAlignment="Center" Foreground="#555"/>
+                                            <NumericUpDown Value="{Binding SinglePageNumber}"
+                                                           Minimum="1"
+                                                           Maximum="{Binding PageCount}"
+                                                           Increment="1"
+                                                           Width="120"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+
+                            <!-- Двусторонняя / односторонняя -->
+                            <StackPanel Grid.Column="1" Spacing="4">
+                                <TextBlock Text="Печать" Classes="section-label"/>
+                                <Border Classes="section">
+                                    <StackPanel Spacing="6">
+                                        <RadioButton GroupName="Duplex"
+                                                     Content="Односторонняя"
+                                                     IsChecked="{Binding OneSided, Mode=TwoWay}"/>
+                                        <RadioButton GroupName="Duplex"
+                                                     Content="Двусторонняя"
+                                                     IsChecked="{Binding TwoSided, Mode=TwoWay}"/>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- Копии -->
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Количество копий" Classes="section-label"/>
+                            <Border Classes="section">
+                                <StackPanel Spacing="6">
+                                    <NumericUpDown Value="{Binding Copies}"
+                                                   Minimum="1" Maximum="99" Increment="1"
+                                                   Width="140" HorizontalAlignment="Left"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+
+                        <!-- Кнопка печати -->
+                        <Button Content="Печать"
+                                Command="{Binding PrintCommand}"
+                                IsEnabled="{Binding !IsPrinting}"
+                                Background="#D32F2F" Foreground="White"
+                                HorizontalAlignment="Stretch" Padding="15"
+                                CornerRadius="4" FontWeight="Bold" FontSize="15"/>
+
+                        <TextBlock Text="{Binding StatusMessage}"
+                                   Foreground="#2E7D32"
+                                   FontWeight="SemiBold"
+                                   TextWrapping="Wrap"
+                                   IsVisible="{Binding !IsPrinting}"/>
+                    </StackPanel>
+
+                    <!-- ОВЕРЛЕЙ ПРОГРЕССА -->
+                    <Border IsVisible="{Binding IsPrinting}" Background="#E6FFFFFF"
+                            CornerRadius="8" ZIndex="10">
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="20">
+                            <ProgressBar IsIndeterminate="False"
+                                         Value="{Binding PrintProgress}"
+                                         Minimum="0" Maximum="100"
+                                         Width="400" Height="12"
+                                         Foreground="#D32F2F"/>
+                            <TextBlock Text="{Binding PrintProgress, StringFormat='{}{0}%'}"
+                                       Foreground="#333" FontSize="24" FontWeight="Bold"
+                                       HorizontalAlignment="Center"/>
+                            <TextBlock Text="{Binding StatusMessage}"
+                                       Foreground="#666" FontSize="14"
+                                       HorizontalAlignment="Center" TextWrapping="Wrap" MaxWidth="400"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</UserControl>

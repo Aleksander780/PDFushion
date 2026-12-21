@@ -1,0 +1,27 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:PDF_reader"
+             x:Class="PDF_reader.App"
+             RequestedThemeVariant="Light"
+             Name="PDFushion">
+
+     <Application.Resources>
+
+        <FontFamily x:Key="AstraFont">avares://PDF_reader/Assets#PT Astra Sans</FontFamily>
+    </Application.Resources>
+
+    <Application.Styles>
+        <FluentTheme />
+
+        <Style Selector="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource AstraFont}"/>
+        </Style>
+        <Style Selector="Button">
+            <Setter Property="FontFamily" Value="{StaticResource AstraFont}"/>
+        </Style>
+        <Style Selector="TextBox">
+            <Setter Property="FontFamily" Value="{StaticResource AstraFont}"/>
+        </Style>
+
+    </Application.Styles>
+</Application>

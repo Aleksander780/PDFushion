@@ -1,0 +1,17 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:PDF_reader"
+        xmlns:gp="using:PDF_reader.GeneratingPatterns"
+        x:Class="PDF_reader.Views.MainWindow"
+        x:DataType="gp:PagesNavigatorSingleton"
+        Title="PDFushion"
+        Width="1200" Height="700"
+        MinWidth="900" MinHeight="700"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.DataTemplates>
+        <local:ViewLocator />
+    </Window.DataTemplates>
+
+    <ContentControl Content="{Binding Current}" />
+</Window>

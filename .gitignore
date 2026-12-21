@@ -1,0 +1,332 @@
+# ============================================================
+# Visual Studio / .NET
+# ============================================================
+
+## Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+## Visual Studio 2015/2017 cache/options directory
+.vs/
+
+## Visual Studio 2017+ cache
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+
+## Visual Studio 6.0 project files
+*.dsw
+*.dsp
+
+## ReSharper / Rider
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+.idea/
+
+## Team Foundation Server
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+*.trx
+*.coverage
+*.coveragexml
+
+## NuGet Packages
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+*.nuget.props
+*.nuget.targets
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+## NuGet Package Explorer
+*.nupkg
+*.snupkg
+
+## ASP.NET Scaffolding
+ScaffoldingReadMe.txt
+
+## Files built by Visual Studio
+*_i.c
+*_p.c
+*_h.h
+*.ilk
+*.meta
+*.obj
+*.iobj
+*.pch
+*.pdb
+*.ipdb
+*.pgc
+*.pgd
+*.rsp
+*.sbr
+*.tlb
+*.tli
+*.tlh
+*.tmp
+*.tmp_proj
+*_wpftmp.csproj
+*.log
+*.tlog
+*.vspscc
+*.vssscc
+.builds
+*.pidb
+*.svclog
+*.scc
+
+## Visual Studio profiler
+*.psess
+*.vsp
+*.vspx
+*.sap
+
+## Visual Studio Trace Files
+*.e2e
+
+## TFS 2012 Local Workspace
+$tf/
+
+## Guidance Automation Toolkit
+*.gpState
+
+## ReSharper is a .NET coding add-in
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+
+## JustCode is a .NET coding add-in
+.JustCode
+
+## TeamCity is a build add-in
+_TeamCity*
+
+## DotCover is a Code Coverage Tool
+*.dotCover
+
+## AxoCover is a Code Coverage Tool
+.axoCover/*
+!.axoCover/settings.json
+
+## Coverlet is a free, cross platform Code Coverage Tool
+coverage*.json
+coverage*.xml
+coverage*.info
+
+## Visual Studio code coverage results
+*.coverage
+*.coveragexml
+
+## NCrunch is an automated continuous testing tool
+_NCrunch_*
+.*crunch*.local.xml
+nCrunchTemp_*
+
+## MightyMoose
+*.mm.*
+AutoTest.Net/
+
+## Web workbench (sass)
+.sass-cache/
+*.css.map
+*.sass.map
+*.scss.map
+
+## NUnit
+*.nunit
+*.nunit3
+
+## DocProject is a documentation generator add-in
+DocProject/buildhelp/
+DocProject/Help/*.HxT
+DocProject/Help/*.HxC
+DocProject/Help/*.hhc
+DocProject/Help/*.hhk
+DocProject/Help/*.hhp
+DocProject/Help/Html2
+DocProject/Help/html
+
+## ClickOnce Publishing Files
+publish/
+
+## Publish Web Output
+*.[Pp]ublish.xml
+*.azurePubxml
+*.pubxml
+*.publishproj
+
+## Microsoft Azure Web App publish settings
+PublishScripts/
+
+## Windows Azure Build Output
+csx/
+*.build.csdef
+
+## Windows Store app package directory
+AppPackages/
+BundleArtifacts/
+Package.appxmanifest
+!Package.appxmanifest
+
+## Service Fabric
+*.sfproj
+*.sfproj.user
+
+## Application Insights
+ApplicationInsights.config
+
+## StyleCop
+*.stylecop
+
+## Code analysis
+*.ruleset
+*.ruleset
+
+## JetBrains Rider
+*.sln.iml
+
+## ASP.NET
+*.pdb
+*.cache
+*.log
+
+## Microsoft Office / PowerShell
+~$*
+*.~vsd*
+
+## IDE - VSCode
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+## Local History for Visual Studio
+.localhistory/
+
+## Visual Studio 6.0 project files
+*.dsw
+*.dsp
+
+## Temporary files
+*.bak
+*.tmp
+*.temp
+*.swp
+*~
+
+# ============================================================
+# Avalonia
+# ============================================================
+
+## Avalonia build artifacts
+*.avalonia.xaml.g.cs
+*.g.cs
+*.g.i.cs
+
+## Avalonia designer
+Avalonia.VisualStudio/
+*.axaml.cs.bak
+*.xaml.cs.bak
+
+## Avalonia resources backup
+*.axaml.bak
+*.xaml.bak
+
+# ============================================================
+# Rider
+# ============================================================
+
+.idea/
+*.sln.iml
+*.iml
+*.ipr
+*.iws
+
+# ============================================================
+# OS / Editor
+# ============================================================
+
+## Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+## macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+## Linux
+*~
+.directory
+.Trash-*
+
+## Editor backup files
+*~
+*.bak
+*.swp
+*.swo
+*.orig
+*.rej
+
+# ============================================================
+# Проектно-специфичное
+# ============================================================
+
+## Локальные настройки приложения (PDFushion)
+## Если приложение пишет config.json в %APPDATA%, он не в репозитории,
+## но на всякий случай — если кто-то положит рядом
+config.json
+!config.example.json
+
+## Временные PDF-файлы, которые генерирует приложение
+pdfdec_*.pdf
+pdfenc_*.pdf
+print_*.pdf
+pdfushion_sample_*.pdf
+
+## Сгенерированные папки разбиения/сжатия
+*_split/
+*_compressed.pdf
+*_protected.pdf
+*_merge.pdf
+
+## Локальные БД / кэш
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+## Логи
+*.log
+logs/
+
+## Временные файлы тестов
+[Tt]est[Rr]esult*/
+*.trx
+*.coverage
+*.coveragexml
