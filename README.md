@@ -140,12 +140,6 @@ dotnet publish PDF_reader -c Release -r win-x64 --self-contained true -p:Publish
 dotnet publish PDF_reader -c Release -r linux-x64 --self-contained true -p:PublishSingleFile=true
 ```
 
-### Запуск из командной строки
-
-```bash
-PDFushion.exe "path/to/document.pdf"
-```
-
 ---
 
 ## Использование
