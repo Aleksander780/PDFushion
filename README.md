@@ -116,8 +116,8 @@ dotnet publish PDF_reader -c Release -r linux-x64 --self-contained true -p:Publi
 └──────────────────────────┬──────────────────────────────────┘
                            │ ServiceLocatorSingleton.GetService<T>()
 ┌──────────────────────────▼──────────────────────────────────┐
-│  Services (бизнес-логика)                                    │
-│                                                              │
+│  Services (бизнес-логика)                                   │
+│                                                             │
 │  ┌─ PDF-операции ──────────────────────────────────────┐    │
 │  │ PdfRenderService   (рендер, ссылки, размеры)        │    │
 │  │ PdfCompressService (сжатие, оценка)                 │    │
@@ -126,17 +126,17 @@ dotnet publish PDF_reader -c Release -r linux-x64 --self-contained true -p:Publi
 │  │ PdfPasswordService (проверка, расшифровка)          │    │
 │  │ WordListenerService + WordListener (извлечение)     │    │
 │  └─────────────────────────────────────────────────────┘    │
-│                                                              │
+│                                                             │
 │  ┌─ Платформенные стратегии ───────────────────────────┐    │
 │  │ IPrintStrategy → WindowsPrintStrategy /             │    │
 │  │                  UnixPrintStrategy                  │    │
 │  │ IPdfAssociationStrategy → WindowsPdfAssociation...  │    │
 │  │                           LinuxPdfAssociation...    │    │
 │  └─────────────────────────────────────────────────────┘    │
-│                                                              │
+│                                                             │
 │  ┌─ Инфраструктура ────────────────────────────────────┐    │
-│  │ SettingsService      (JSON-конфиг)                  │    │
-│  │ LoadingFileService   (диалог открытия + warmup)     │    │
+│  │ SettingsService      (JSON-конфиг - доработать)     │    │
+│  │ LoadingFileService   (диалог открытия)              │    │
 │  │ SetPasswordDialogService (диалог нового пароля)     │    │
 │  │ PasswordDialogService    (диалог ввода пароля)      │    │
 │  │ LifecycleManager     (управление ILifeCycle)        │    │
@@ -144,7 +144,7 @@ dotnet publish PDF_reader -c Release -r linux-x64 --self-contained true -p:Publi
 └──────────────────────────┬──────────────────────────────────┘
                            │
 ┌──────────────────────────▼──────────────────────────────────┐
-│  Model (DTO / value objects)                                 │
+│  Model (DTO / value objects)                                │
 │  PdfDocumentModel, PdfLinkModel, PdfPageTextModel,          │
 │  PdfTextLine, PdfTextWord, PdfPageKind,                     │
 │  PrintSettings, PrintRangeMode, DuplexMode,                 │
@@ -153,14 +153,15 @@ dotnet publish PDF_reader -c Release -r linux-x64 --self-contained true -p:Publi
 └─────────────────────────────────────────────────────────────┘
 
 ┌─────────────────────────────────────────────────────────────┐
-│  Infrastructure / Cross-cutting                              │
-│  ServiceLocatorSingleton, ServiceFactory,                    │
-│  PagesNavigatorSingleton,                                    │
+│  Infrastructure                                             │
+│  ServiceLocatorSingleton, ServiceFactory,                   │
+│  PagesNavigatorSingleton,                                   │
 │  Converters (BoolToFontStyle, BoolToFontWeight),            │
 │  Interfaces (IService<T>, ILifeCycle, IPrintStrategy,       │
-│              IPdfAssociationStrategy)                        │
+│              IPdfAssociationStrategy)                       │
 └─────────────────────────────────────────────────────────────┘
 ```
+
 
 ### Ключевые паттерны
 
